@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FinVault — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink:    #0d1117;
+    --paper:  #f5f0e8;
+    --gold:   #c9a84c;
+    --gold2:  #e8c97a;
+    --red:    #c0392b;
+    --muted:  #7a7060;
+    --border: #d6cfc0;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+  /* animated background grid */
+  body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    animation: gridmove 20s linear infinite;
+  }
+  @keyframes gridmove {
+    0%   { background-position: 0 0; }
+    100% { background-position: 48px 48px; }
+  }
+  .card {
+    position: relative;
+    background: var(--paper);
+    width: 420px;
+    padding: 52px 48px 48px;
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px var(--gold), 0 32px 80px rgba(0,0,0,0.6);
+    animation: rise 0.6s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .logo span { color: var(--gold); }
+  .tagline {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  input {
+    width: 100%;
+    padding: 13px 16px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin-bottom: 24px;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  input:focus { border-color: var(--gold); }
+  button {
+    width: 100%;
+    padding: 14px;
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  button:hover  { background: #1a2332; }
+  button:active { transform: scale(0.98); }
+  .error {
+    background: #fdf0ee;
+    border-left: 3px solid var(--red);
+    padding: 12px 16px;
+    border-radius: 2px;
+    color: var(--red);
+    font-size: 0.85rem;
+    margin-bottom: 24px;
+  }
+  .hint {
+    margin-top: 20px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  .hint code {
+    background: #e8e0d0;
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-size: 0.82rem;
+    color: var(--ink);
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">Fin<span>Vault</span></div>
+  <div class="tagline">Finance Data Processing System</div>
+
+  {% if error %}
+  <div class="error">⚠ {{ error }}</div>
+  {% endif %}
+
+  <form method="post" action="/login">
+    <label>Username</label>
+    <input type="text" name="username" placeholder="admin" required autofocus/>
+    <label>Password</label>
+    <input type="password" name="password" placeholder="••••••••" required/>
+    <button type="submit">Sign In →</button>
+  </form>
+
+  <div class="hint">Default admin: <code>admin</code> / <code>Admin@1234</code></div>
+</div>
+</body>
+</html>
